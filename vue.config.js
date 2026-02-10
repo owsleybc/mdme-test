@@ -1,7 +1,7 @@
 const NodePolyfillPlugin = require("node-polyfill-webpack-plugin");
 
 module.exports = {
-    publicPath: "/mdme",
+    publicPath: "/mdme-test",
     transpileDependencies: [
         'vuetify',
         '@koumoul/vjsf'
