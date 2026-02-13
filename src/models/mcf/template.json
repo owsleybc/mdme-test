@@ -3,14 +3,12 @@
         "version": "1.0"
     },
     "metadata": {
-        "dataseturi": "",
         "hierarchylevel": "dataset",
         "identifier": "",
         "language": "en",
-        "language_alternate": "",
-        "charset": "",
+        "charset": "utf8",
         "parentidentifier": "",
-        "datestamp": ""  
+        "datestamp": "$date$"
     },
     "spatial": {
     },
@@ -22,7 +20,6 @@
             "description": "",
             "function": ""
         }
-        
     ],
     "contact": [
         {
@@ -31,8 +28,7 @@
             "individualname": "",
             "positionname": "",
             "country": "",
-            "email": "",
-            "role": "pointOfContact"
+            "email": ""
         }
     ],
     "identification": {

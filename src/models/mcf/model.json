@@ -22,15 +22,11 @@
             "properties": {
                 "identifier": {
                     "type": "string",
-                    "description": "unique identifier for this metadata file"
+                    "description": "TBD - <First name>.<Last name>; student ID no.; etc."
                 },
                 "language": {
                     "type": "string",
-                    "description": "primary language used for documenting metadata, the metadata records themselves can be provided in multiple languages nonetheless"
-                },
-                "language_alternate": {
-                    "type": "string",
-                    "description": "alternate language used for documenting metadata"
+                    "description": "primary language used for documenting metadata, the metadata records themselves can be provided in multiple languages"
                 },
                 "charset": {
                     "type": "string",
@@ -65,10 +61,6 @@
                 "datestamp": {
                     "format": "date",
                     "description": "date that the metadata was created, pygeometa supports specifying the `$date$` or `$datetime$` variable to update the date value at run time"
-                },
-                "dataseturi": {
-                    "type": "string",
-                    "description": "Uniform Resource Identifier (URI) of the dataset to which the metadata applies"
                 }
             },
             "required": [
@@ -90,88 +82,15 @@
                 },
                 "keywords": {
                     "type": "array",
-                    "description": "Sets of keywords, either or not from a thesaurus",
-                    "items": {
-                        "type": "object",
-                        "properties": {
-                            "vocabulary": {
-                                "type": "object",
-                                "properties": {
-                                    "name": {
-                                        "type": "string",
-                                        "title": "Vocabulary title",
-                                        "description": "Name of the source of the keywords"
-                                    },
-                                    "url": {
-                                        "type": "string",
-                                        "title": "Vocabulary URL",
-                                        "format": "uri",
-                                        "description": "URL of source of the keywords"
-                                    }
-                                },
-                                "required": []
-                            },
-                            "keywords_type": {
-                                "type": "string",
-                                "title": "Type of keywords",
-                                "description": "subject matter used to group similar keywords",
-                                "enum": [
-                                    "discipline",
-                                    "place",
-                                    "stratum",
-                                    "temporal",
-                                    "theme"
-                                ]
-                            },
-                            "keywords": {
-                                "type": "array",
-                                "items": {
-                                    "type": "string"
-                                },
-                                "title": "Keywords"
-                            }
-                        }
-                    }
-                },
-                "topiccategory": {
-                    "type": "array",
-                    "description": "main theme(s) of the dataset",
-                    "items": {
-                        "type": "string",
-                        "enum": [
-                            "geoscientificInformation",
-                            "farming",
-                            "elevation",
-                            "utilitiesCommunication",
-                            "oceans",
-                            "boundaries",
-                            "inlandWaters",
-                            "intelligenceMilitary",
-                            "environment",
-                            "location",
-                            "economy",
-                            "planningCadastre",
-                            "biota",
-                            "health",
-                            "imageryBaseMapsEarthCover",
-                            "transportation",
-                            "society",
-                            "structure",
-                            "climatologyMeteorologyAtmosphere"
-                        ]
-                    }
+                    "description": "a few keywords regarding the main theme(s) of the dataset, project, thesis, etc."
                 },
                 "edition": {
                     "type": "string",
-                    "description": "Version of the resource"
-                },
-                "fees": {
-                    "type": "string",
-                    "description": "fees and terms for retreiving the resource. Include monetary units (as specified in ISO 4217). If there\nare no fees, use the term 'None'"
+                    "description": "version of the resource (optional)"
                 },
                 "accessconstraints": {
                     "type": "string",
-                    "description": "access constraints applied to assure the protection of privacy or intellectual property, and any special\nrestrictions or limitations on obtaining the resource or metadata. If there are no accessconstraints,\nuse the term 'otherRestrictions'",
+                    "description": "access constraints applied to assure the protection of privacy or intellectual property, and any special\nrestrictions or limitations on obtaining the resource or metadata. If there are no access constraints, use the term 'otherRestrictions'",
                     "enum": [
                         "patent",
                         "otherRestrictions",
@@ -185,15 +104,11 @@
                 },
                 "rights": {
                     "type": "string",
-                    "description": "name by which the cited resource is known"
+                    "description": "information about rights held in and over the resource"
                 },
                 "language": {
                     "type": "string",
-                    "description": "language(s) used within the dataset. If the dataset is made of numerical values, the dataset language can\nbe set to `missing`, `withheld`, `inapplicable`, `unknown` or `template`"
-                },
-                "charset": {
-                    "type": "string",
-                    "description": "full name of the character coding standard used for the dataset"
+                    "description": "language(s) used within the dataset (optional)"
                 },
                 "status": {
                     "description": "the status of the resource(s)",
@@ -259,7 +174,7 @@
                                 "properties": {
                                     "bbox": {
                                         "type": "array",
-                                        "description": "bounding box of resource",
+                                        "description": "geographic position of the dataset, formatted as a list of [minx,miny,maxx,maxy]",
                                         "items": {
                                             "type": "number"
                                         },
@@ -268,7 +183,7 @@
                                     },
                                     "crs": {
                                         "type": "integer",
-                                        "description": "coordinate reference system of bbox",
+                                        "description": "EPSG code identifier",
                                         "default": 4326
                                     }
                                 },
@@ -277,7 +192,7 @@
                         },
                         "temporal": {
                             "type": "array",                                
-                            "description": "temporal extents of resource",
+                            "description": "temporal extents",
                             "items": {
                                 "type": "object",
                                 "properties": {
@@ -297,7 +212,7 @@
                                     },
                                     "resolution": {
                                         "type": "string",
-                                        "description": "Minimum time period resolvable in the dataset, as an ISO 8601 duration"
+                                        "description": "minimum time period resolvable in the dataset, as an ISO 8601 duration, e.g., 'P1D'"
                                     }
                                 },
                                 "required": []
@@ -328,7 +243,7 @@
                 },
                 "geomtype": {
                     "type": "string",
-                    "description": "name of point or vector objects used to locate zero-, one-, two-, or threedimensional spatial locations in the dataset",
+                    "description": "name of point or vector objects used to locate zero-, one-, two-, or three dimensional spatial locations in the dataset",
                     "enum": [
                         "complex",
                         "composite",
@@ -342,34 +257,19 @@
         },
         "content_info": {
             "type": "object",
-            "title": "Content information",
+            "title": "content information",
             "properties": {
                 "type": {
                     "type": "string",
                     "description": "Content type",
                     "enum": [
-                        "grid",
-                        "image",
                         "coverage",
-                        "texttable",
-                        "vector",
-                        "tin",
-                        "steromodel",
-                        "video"
+                        "image",
+                        "feature_catalogue"
                     ]
-                },
-                "cloud_cover": {
-                    "type": "number",
-                    "description": "area of the dataset obscured by clouds, expressed as a percentage\nof the spatial extent"
-                },
-                "processing_level": {
-                    "type": "string",
-                    "description": "image distributor’s code that identifies the level of radiometric\nand geometric processing that has been applied"
                 },
                 "attributes": {
                     "type": "array",
-                    "title": "Feature catalogue",
-                    "minItems": 0,
                     "items": {
                         "type": "object",
                         "properties": {
@@ -447,7 +347,6 @@
             "type": "object",
             "properties": {
                 "contacts": {
-                    "title": "Contacts",
                     "type": "array",
                     "items": {
                         "type": "object",
@@ -459,18 +358,11 @@
                             "url": {
                                 "type": "string",
                                 "format": "uri",
-                                "description": "on-line information that can be used to contact the individual or organization"
+                                "description": "online information that can be used to contact the individual or organization"
                             },
                             "individualname": {
                                 "type": "string",
-                                "description": "name of the responsible person-surname"
-                            },
-                            "role": {
-                                "type": "string",
-                                "enum": [
-                                    "resourceProvider","custodian","owner","user","distributor","originator","pointOfContact","principalInvestigator","processor","publisher","author"
-                                ],
-                                "description": "role of the responsible person"
+                                "description": "name of the responsible person"
                             },
                             "positionname": {
                                 "type": "string",
@@ -480,21 +372,17 @@
                                 "type": "string",
                                 "description": "telephone number by which individuals can speak to the responsible organization or individual"
                             },
-                            "fax": {
-                                "type": "string",
-                                "description": "telephone number of a facsimile machine for the responsible organization or individual"
-                            },
                             "address": {
                                 "type": "string",
                                 "description": "address line for the location (as described in ISO 11180)"
                             },
                             "city": {
                                 "type": "string",
-                                "description": "city of the location"
+                                "description": "city of the organization"
                             },
                             "administrativearea": {
                                 "type": "string",
-                                "description": "city of the location"
+                                "description": "state, province where the organization is located"
                             },
                             "postalcode": {
                                 "type": "string",
@@ -502,19 +390,15 @@
                             },
                             "country": {
                                 "type": "string",
-                                "description": "country of the physical address"
+                                "description": "country where the organization is located"
                             },
                             "email": {
                                 "type": "string",
-                                "description": "address of the electronic mailbox of the responsible organization or individual"
-                            },
-                            "hoursofservice": {
-                                "type": "string",
-                                "description": "time period (including time zone) when individuals can contact the organization or individual"
+                                "description": "email address of the responsible individual or organization"
                             },
                             "contactinstructions": {
                                 "type": "string",
-                                "description": "supplementalinstructions on how or when to contact the individual or organization"
+                                "description": "supplemental instructions on how or when to contact the individual or organization"
                             }
                         },
                         "required": [
@@ -530,7 +414,6 @@
             "type": "object",
             "properties": {
                 "distributions": {
-                    "title": "Distributions",
                     "type": "array",
                     "items": {
                         "type": "object",
@@ -538,7 +421,7 @@
                             "url": {
                                 "type": "string",
                                 "format": "uri",
-                                "description": "location (address) for on-line access using a Uniform Resource Locator address or similar addressing scheme such as http://www.isotc211.org/"
+                                "description": "location (URL address) for online access"
                             },
                             "type": {
                                 "type": "string",
@@ -588,10 +471,6 @@
                                     "order",
                                     "search"
                                 ]
-                            },
-                            "format": {
-                                "type": "string",
-                                "description": "Format of the distribution"
                             }
                         },
                         "required": [
@@ -601,33 +480,8 @@
                 }
             }
         },
-        "dataquality": {
-            "type": "object",
-            "title": "Data quality",
-            "properties": {
-                "scope": {
-                    "type": "object",
-                    "properties": {
-                        "level": {
-                            "type": "string",
-                            "description": "hierarchical level of the data specificed by the scope"
-                        }
-                    }
-                },
-                "lineage": {
-                    "type": "object",
-                    "properties": {
-                        "statement": {
-                            "type": "string",
-                            "description": "general explanationn of the data producer's knowledge about the lineage of a dataset"
-                        }
-                    }
-                }
-            }
-        },
         "acquisition": {
             "type": "object",
-            "title": "Acquisition",
             "properties": {
                 "platforms": {
                     "type": "array",

@@ -2,7 +2,7 @@
   <div>
     <v-app-bar :elevation="0">
       <a href="https://github.com/osgeo/mdme">
-        <v-img class="mx-5" v-bind:src="require('./img/logo.svg')" max-height="80" max-width="120" contain></v-img></a>
+        <v-img class="mx-5" v-bind:src="require('./img/logo.jpg')" max-height="80" max-width="120" contain></v-img></a>
       <v-btn id="mnu" color="primary" class="me-2">
         File &nbsp; &#9660;
         <v-menu activator="#mnu" location="bottom">
